@@ -758,6 +758,15 @@
 [data-composer-root][data-composer-web] {
   box-shadow: 0 0 0 1px hsl(var(--primary) / 0.2), var(--composer-shadow-soft);
 }
+/* `panel`: content in the editor's place, inside the same card. Everything
+ * else the card holds (the trays, the editor row, the footer) stays mounted —
+ * a draft survives — but doesn't draw; the overlays keep the focus glow. */
+[data-composer-root][data-composer-panel] > :not(.composer-panel):not([data-composer-overlay]) {
+  display: none;
+}
+.composer-panel {
+  position: relative;
+}
 [data-composer-root][data-composer-dragging] {
   border-color: hsl(var(--primary) / 0.6);
   box-shadow: 0 0 0 2px hsl(var(--primary) / 0.6), var(--composer-shadow-soft);

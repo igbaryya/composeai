@@ -99,6 +99,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
     slots,
     renderDiagram,
     prompts,
+    panel,
     attachmentOptions,
     inContext,
     model,
@@ -154,7 +155,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
         className={cn(root.className, className)}
         style={Object.keys(rootStyle).length ? rootStyle : undefined}
       >
-        {prompts && prompts.items.length > 0 ? (
+        {prompts && prompts.items.length > 0 && !panel ? (
           <QuickPrompts prompts={prompts} />
         ) : null}
         <ComposerCard
@@ -174,6 +175,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
           mode={mode}
           variant={variant}
           multiline={multiline}
+          panel={panel}
         />
         <HintBar hint={hint} hideOnScrollUp={hideHintOnScrollUp} />
       </div>
@@ -201,6 +203,8 @@ interface CardProps {
   variant: "compact" | "full";
   /** `false` switches the card to the single-line / inline layout. */
   multiline: boolean;
+  /** See `ComposerProps.panel`. */
+  panel?: ComposerProps["panel"];
 }
 
 // Slack-style: every visible block is a styled paragraph. In `live` markdown
@@ -242,6 +246,7 @@ function ComposerCard({
   mode,
   variant,
   multiline,
+  panel,
 }: CardProps) {
   const { webEnabled, isDraggingFiles, classNames, sx } = useComposerContext();
   const card = slotProps("card", "composer-card", classNames, sx);
@@ -270,6 +275,7 @@ function ComposerCard({
       data-composer-inline={variant === "full" && !multiline ? "" : undefined}
       data-composer-web={webEnabled ? "" : undefined}
       data-composer-dragging={isDraggingFiles ? "" : undefined}
+      data-composer-panel={panel ? "" : undefined}
       {...card}
     >
       <div
@@ -290,6 +296,9 @@ function ComposerCard({
           Drop to attach
         </div>
       )}
+      {/* `panel` draws in the editor's place; the editor below stays mounted
+          but hidden (see `[data-composer-panel]`), so a draft survives it. */}
+      {panel ? <div className="composer-panel">{panel}</div> : null}
       <LexicalComposer initialConfig={initialConfig}>
         <ComposerInner
           placeholder={placeholder}

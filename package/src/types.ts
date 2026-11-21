@@ -1235,6 +1235,27 @@ export interface ComposerProps {
    */
   prompts?: ComposerPromptsConfig;
   /**
+   * Content that takes the editor's place inside the composer's card: a
+   * question to answer, a confirmation, a short form — anything the user
+   * should deal with before writing on.
+   *
+   * While it's set, the card keeps its own chrome (border, radius,
+   * background, focus glow, `tokens`, dark mode) and draws `panel` edge to
+   * edge instead of the editor, the toolbar and Send — pad it yourself. The
+   * quick-prompts row above the card hides too. The editor stays mounted
+   * underneath, so a half-written draft is still there when `panel` goes
+   * back to `undefined`.
+   *
+   * @example
+   * ```tsx
+   * <Composer
+   *   panel={pending ? <ConfirmDelete onDone={() => setPending(false)} /> : undefined}
+   *   onSend={send}
+   * />
+   * ```
+   */
+  panel?: ReactNode;
+  /**
    * What's currently "in context" for the next turn — open files, selected
    * documents, retrieved sources. Rendered as a compact chip row above the
    * editor (or inline in the action band — see

@@ -146,6 +146,20 @@ const [streaming, setStreaming] = useState(false);
 />
 ```
 
+### A panel in the editor's place
+
+Something the user should deal with before writing on — a question, a confirmation, a short form — drawn inside the
+composer's own card, so it wears the composer's border, radius, background and focus glow. The editor stays mounted
+underneath (a half-written draft is still there when the panel goes), and the quick-prompts row hides while it shows.
+The panel is drawn edge to edge: pad it yourself.
+
+```tsx
+<Composer
+  panel={pending ? <ConfirmDelete onDone={() => setPending(false)} /> : undefined}
+  onSend={send}
+/>
+```
+
 ### Theming with one color
 
 ```tsx
@@ -209,6 +223,7 @@ const ref = useRef<ComposerHandle>(null);
 | `hint`                     | `boolean \| ReactNode`                | `true`        | Helper line under the composer.                                                    |
 | `hideHintOnScrollUp`       | `boolean`                             | `false`       | Collapse the hint out of the layout while the page scrolls up; back on scroll down. For composers pinned to the bottom of the viewport. |
 | `prompts`                  | `ComposerPromptsConfig`               | —             | Starter-prompt chips above the composer. Click types the prompt in (`initValue`).   |
+| `panel`                    | `ReactNode`                           | —             | Content drawn in the editor's place, inside the composer's card (a question, a confirmation). The draft survives it; the prompts row hides. |
 | `attachmentOptions`        | `AttachmentOptions`                   | —             | `uploadFirst`, `onUpload`, `canSendOnlyAttachment`.                                |
 | `inContext`                | `ContextItem[] \| InContextConfig`    | —             | "In context" chip row above the editor (or inline beside Send); echoed on `payload.inContext`. |
 | `model`                    | `ModelPickerConfig`                   | —             | Model picker pill showing the current model; echoed on `payload.model`.            |
