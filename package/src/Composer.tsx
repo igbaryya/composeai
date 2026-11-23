@@ -100,6 +100,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
     renderDiagram,
     prompts,
     panel,
+    header,
     attachmentOptions,
     inContext,
     model,
@@ -176,6 +177,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
           variant={variant}
           multiline={multiline}
           panel={panel}
+          header={header}
         />
         <HintBar hint={hint} hideOnScrollUp={hideHintOnScrollUp} />
       </div>
@@ -205,6 +207,8 @@ interface CardProps {
   multiline: boolean;
   /** See `ComposerProps.panel`. */
   panel?: ComposerProps["panel"];
+  /** See `ComposerProps.header`. */
+  header?: ComposerProps["header"];
 }
 
 // Slack-style: every visible block is a styled paragraph. In `live` markdown
@@ -247,6 +251,7 @@ function ComposerCard({
   variant,
   multiline,
   panel,
+  header,
 }: CardProps) {
   const { webEnabled, isDraggingFiles, classNames, sx } = useComposerContext();
   const card = slotProps("card", "composer-card", classNames, sx);
@@ -296,6 +301,8 @@ function ComposerCard({
           Drop to attach
         </div>
       )}
+      {/* `header` sits on top of whatever the card shows, `panel` included. */}
+      {header ? <div className="composer-header">{header}</div> : null}
       {/* `panel` draws in the editor's place; the editor below stays mounted
           but hidden (see `[data-composer-panel]`), so a draft survives it. */}
       {panel ? <div className="composer-panel">{panel}</div> : null}

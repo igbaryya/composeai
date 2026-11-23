@@ -160,6 +160,16 @@ The panel is drawn edge to edge: pad it yourself.
 />
 ```
 
+### A header on top of the card
+
+Something the user keeps an eye on while writing — the assistant's task list, a status line — drawn at the top of the
+composer's card, above the editor (or above a `panel` while one shows), with a rule under it. It takes nothing away:
+the editor, toolbar, Send and the quick-prompts row stay as they are. Pad it yourself.
+
+```tsx
+<Composer header={running ? <TaskList tasks={tasks} /> : undefined} onSend={send} />
+```
+
 ### Theming with one color
 
 ```tsx
@@ -224,6 +234,7 @@ const ref = useRef<ComposerHandle>(null);
 | `hideHintOnScrollUp`       | `boolean`                             | `false`       | Collapse the hint out of the layout while the page scrolls up; back on scroll down. For composers pinned to the bottom of the viewport. |
 | `prompts`                  | `ComposerPromptsConfig`               | —             | Starter-prompt chips above the composer. Click types the prompt in (`initValue`).   |
 | `panel`                    | `ReactNode`                           | —             | Content drawn in the editor's place, inside the composer's card (a question, a confirmation). The draft survives it; the prompts row hides. |
+| `header`                   | `ReactNode`                           | —             | Content at the top of the composer's card, above the editor or the `panel` (a task list, a status line), with a rule under it. Takes nothing away. |
 | `attachmentOptions`        | `AttachmentOptions`                   | —             | `uploadFirst`, `onUpload`, `canSendOnlyAttachment`.                                |
 | `inContext`                | `ContextItem[] \| InContextConfig`    | —             | "In context" chip row above the editor (or inline beside Send); echoed on `payload.inContext`. |
 | `model`                    | `ModelPickerConfig`                   | —             | Model picker pill showing the current model; echoed on `payload.model`.            |

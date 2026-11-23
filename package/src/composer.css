@@ -761,11 +761,17 @@
 /* `panel`: content in the editor's place, inside the same card. Everything
  * else the card holds (the trays, the editor row, the footer) stays mounted —
  * a draft survives — but doesn't draw; the overlays keep the focus glow. */
-[data-composer-root][data-composer-panel] > :not(.composer-panel):not([data-composer-overlay]) {
+[data-composer-root][data-composer-panel] > :not(.composer-panel):not(.composer-header):not([data-composer-overlay]) {
   display: none;
 }
 .composer-panel {
   position: relative;
+}
+/* `header`: content at the top of the card, above the editor or the panel,
+ * with a rule under it. Everything below it stays as it is. */
+.composer-header {
+  position: relative;
+  border-bottom: 1px solid hsl(var(--border));
 }
 [data-composer-root][data-composer-dragging] {
   border-color: hsl(var(--primary) / 0.6);

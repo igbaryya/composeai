@@ -1256,6 +1256,22 @@ export interface ComposerProps {
    */
   panel?: ReactNode;
   /**
+   * Content at the top of the composer's card, above the editor — or above
+   * `panel` while one is set: something the user keeps an eye on while they
+   * write, such as the assistant's task list or a status line.
+   *
+   * It wears the card's chrome (border, radius, background, `tokens`, dark
+   * mode) and a rule under it; pad it yourself. Unlike `panel` it takes
+   * nothing away: the editor, toolbar and Send stay as they are, and so does
+   * the quick-prompts row above the card.
+   *
+   * @example
+   * ```tsx
+   * <Composer header={running ? <TaskList tasks={tasks} /> : undefined} onSend={send} />
+   * ```
+   */
+  header?: ReactNode;
+  /**
    * What's currently "in context" for the next turn — open files, selected
    * documents, retrieved sources. Rendered as a compact chip row above the
    * editor (or inline in the action band — see
