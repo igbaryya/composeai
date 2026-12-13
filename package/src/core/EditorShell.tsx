@@ -66,6 +66,11 @@ interface EditorShellProps {
    * same in both states.
    */
   expanded?: boolean;
+  /**
+   * `placeholder` is the host's `suggestion` (see `ComposerProps.suggestion`):
+   * drawn in its own direction, with the `Tab` key that takes it.
+   */
+  suggested?: boolean;
   /** Rendered above the editor (top-placed in-context row, attachment tray). */
   header?: ReactNode;
   /** Toolbar contents — rendered below the editor (multiline) or to its
@@ -87,6 +92,7 @@ export function EditorShell({
   variant,
   multiline,
   expanded,
+  suggested,
   header,
   toolbar,
   sendButton,
@@ -141,9 +147,12 @@ export function EditorShell({
   const contentEditable = (
     <ContentEditable {...editor} aria-label={ariaLabel ?? "Message"} spellCheck dir={dir} />
   );
+  // A suggestion is the user's own words, in their language: its direction is
+  // its own, not the composer's.
   const placeholderEl = (
-    <div {...placeholderProps} dir={dir}>
+    <div {...placeholderProps} dir={suggested ? "auto" : dir}>
       {placeholder}
+      {suggested ? <kbd className="composer-kbd composer-placeholder-key">Tab</kbd> : null}
     </div>
   );
 

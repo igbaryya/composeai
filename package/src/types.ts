@@ -1000,6 +1000,25 @@ export interface ComposerProps {
    */
   animatedPlaceholder?: string[] | AnimatedPlaceholderConfig;
   /**
+   * The message the user will most likely send next — an assistant's guess
+   * at the follow-up, say. While the editor is empty it is drawn in the
+   * placeholder's place (in the text's own direction, with a small `Tab`
+   * key), and **Tab** writes it into the editor with the caret at its end,
+   * for the user to edit or send. Nothing is sent by itself.
+   *
+   * Takes precedence over {@link placeholder} and {@link animatedPlaceholder}
+   * while set. Typing hides it, as it hides a placeholder; clear it once it
+   * no longer applies (the user sent something else, say). Tab with a
+   * modifier, in a non-empty editor or while a typeahead popover is open
+   * keeps its usual meaning.
+   *
+   * @example
+   * ```tsx
+   * <Composer suggestion={reply?.nextPrompt} onSend={send} />
+   * ```
+   */
+  suggestion?: string;
+  /**
    * Shorthand for `classNames.root`. Kept for back-compat; if both are set,
    * the two are merged (`className` first, then `classNames.root`).
    */

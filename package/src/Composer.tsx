@@ -44,6 +44,7 @@ import { MermaidProvider, MermaidPreview } from "./plugins/MermaidPlugin";
 import { SlashCommandPlugin } from "./plugins/SlashCommandPlugin";
 import { MentionPlugin } from "./plugins/MentionPlugin";
 import { GhostedAutoCompletePlugin } from "./plugins/GhostedAutoCompletePlugin";
+import { SuggestionPlugin } from "./plugins/SuggestionPlugin";
 import { AttachmentTray } from "./plugins/AttachmentTray";
 import { InContextTray } from "./ui/InContextTray";
 import { ModelPicker } from "./ui/ModelPicker";
@@ -71,6 +72,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   const {
     placeholder = "Send a message…",
     animatedPlaceholder,
+    suggestion,
     onSend,
     onChange,
     onStop,
@@ -163,6 +165,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
           placeholder={placeholder}
           animatedPlaceholder={animatedPlaceholder}
           hasPlaceholder={hasPlaceholder}
+          suggestion={suggestion}
           initialValue={initialValue}
           handleRef={ref}
           onSend={onSend}
@@ -190,6 +193,8 @@ interface CardProps {
   animatedPlaceholder?: ComposerProps["animatedPlaceholder"];
   /** Whether `placeholder` was explicitly supplied (see Composer). */
   hasPlaceholder: boolean;
+  /** See `ComposerProps.suggestion`. */
+  suggestion?: string;
   initialValue?: string;
   handleRef: React.ForwardedRef<ComposerHandle>;
   onSend?: ComposerProps["onSend"];
@@ -237,6 +242,7 @@ function ComposerCard({
   placeholder,
   animatedPlaceholder,
   hasPlaceholder,
+  suggestion,
   initialValue,
   handleRef,
   onSend,
@@ -311,6 +317,7 @@ function ComposerCard({
           placeholder={placeholder}
           animatedPlaceholder={animatedPlaceholder}
           hasPlaceholder={hasPlaceholder}
+          suggestion={suggestion}
           mode={mode}
           variant={variant}
           multiline={multiline}
@@ -334,6 +341,7 @@ interface InnerProps {
   placeholder: string;
   animatedPlaceholder?: ComposerProps["animatedPlaceholder"];
   hasPlaceholder: boolean;
+  suggestion?: string;
   mode: NonNullable<ComposerProps["mode"]>;
   variant: "compact" | "full";
   multiline: boolean;
@@ -353,6 +361,7 @@ function ComposerInner({
   placeholder,
   animatedPlaceholder,
   hasPlaceholder,
+  suggestion,
   mode,
   variant,
   multiline,
@@ -621,11 +630,13 @@ function ComposerInner({
   const animatedLoop = Array.isArray(animatedPlaceholder)
     ? false
     : !!animatedPlaceholder?.loop;
-  const animatedFrame = useAnimatedPlaceholder(animatedPhrases, !hasText, {
+  // A suggestion takes the placeholder's place, so no typewriter runs under it.
+  const suggested = suggestion?.trim() || undefined;
+  const animatedFrame = useAnimatedPlaceholder(animatedPhrases, !hasText && !suggested, {
     loop: animatedLoop,
     settleTo: hasPlaceholder ? placeholder : undefined,
   });
-  const effectivePlaceholder = animatedFrame?.text ?? placeholder;
+  const effectivePlaceholder = suggested ?? animatedFrame?.text ?? placeholder;
   // Mermaid previews depend on a ```fence forming, which needs newlines. The
   // inline (`multiline === false`) layout can't form one, so we only run the
   // detector when `multiline` is on and the markdown mermaid feature is enabled.
@@ -665,6 +676,7 @@ function ComposerInner({
       <EditorShell
         placeholder={effectivePlaceholder}
         animated={animatedFrame?.active ?? false}
+        suggested={!!suggested}
         mode={mode}
         variant={variant}
         multiline={multiline}
@@ -689,6 +701,7 @@ function ComposerInner({
       />
 
       <KeyboardPlugin onSubmit={submit} />
+      <SuggestionPlugin suggestion={suggested} />
       <AutoFocusPlugin enabled={!!autoFocus} />
       <PasteDropPlugin />
       {markdownEnabled && <MarkdownPlugin />}

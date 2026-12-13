@@ -170,6 +170,17 @@ the editor, toolbar, Send and the quick-prompts row stay as they are. Pad it you
 <Composer header={running ? <TaskList tasks={tasks} /> : undefined} onSend={send} />
 ```
 
+### A suggested next message
+
+The message the user will most likely send next — an assistant's guess at the follow-up — drawn in the placeholder's
+place while the editor is empty, in its own text direction, with a small `Tab` key. **Tab** writes it into the editor
+with the caret at its end; the user edits or sends it as their own text. Typing hides it like a placeholder; clear the
+prop once it no longer applies.
+
+```tsx
+<Composer suggestion={reply?.nextPrompt} onSend={send} />
+```
+
 ### Theming with one color
 
 ```tsx
@@ -235,6 +246,7 @@ const ref = useRef<ComposerHandle>(null);
 | `prompts`                  | `ComposerPromptsConfig`               | —             | Starter-prompt chips above the composer. Click types the prompt in (`initValue`).   |
 | `panel`                    | `ReactNode`                           | —             | Content drawn in the editor's place, inside the composer's card (a question, a confirmation). The draft survives it; the prompts row hides. |
 | `header`                   | `ReactNode`                           | —             | Content at the top of the composer's card, above the editor or the `panel` (a task list, a status line), with a rule under it. Takes nothing away. |
+| `suggestion`               | `string`                              | —             | The user's likely next message, shown in the placeholder's place while the editor is empty; **Tab** writes it in. Overrides `placeholder` / `animatedPlaceholder` while set. |
 | `attachmentOptions`        | `AttachmentOptions`                   | —             | `uploadFirst`, `onUpload`, `canSendOnlyAttachment`.                                |
 | `inContext`                | `ContextItem[] \| InContextConfig`    | —             | "In context" chip row above the editor (or inline beside Send); echoed on `payload.inContext`. |
 | `model`                    | `ModelPickerConfig`                   | —             | Model picker pill showing the current model; echoed on `payload.model`.            |

@@ -868,6 +868,13 @@
   text-overflow: ellipsis;
 }
 
+/* A suggestion (`suggestion`) in the placeholder's place: the `Tab` key that
+ * takes it trails the text. */
+.composer-placeholder-key {
+  margin-inline-start: 0.5rem;
+  vertical-align: 0.125em;
+}
+
 /* Animated (typewriter) placeholder — a blinking caret trails the revealed
  * text so the empty editor reads as if it's being typed into live. The caret
  * is a pseudo-element so it never becomes part of the placeholder string. */
